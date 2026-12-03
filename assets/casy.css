@@ -278,6 +278,7 @@ footer .wrap.foot-tm-row{height:auto;display:block;padding:0 0 28px;margin-top:-
 .about-band .btn{margin-left:auto}
 /* Breit: Raster, je Absatz eine Spalte, kein Umbruch mitten im Satz. */
 .about-band .band-text{display:grid;grid-template-columns:repeat(3,1fr);gap:16px 44px;align-items:start;margin-top:12px}
+.about-band .band-text.one{display:block}
 .about-band .band-text p{max-width:none;margin-top:0}
 .about-band .band-text p:last-child{grid-column:1/-1;margin-top:4px}
 /* Geparkt, zurzeit ungenutzt: Datenspende-Absatz mit eigener Ueberschrift, ueber die ganze Breite unter den Spalten. */
