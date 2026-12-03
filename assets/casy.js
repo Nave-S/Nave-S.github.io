@@ -498,7 +498,7 @@
     const home=doc.getElementById('page-home');
     if(home){ const apps=doc.getElementById('apps'), band=home.querySelector('.about-band');
       if(apps) add({id:'home|apps',key:'HOME:apps',ort:X.web,titel:(apps.querySelector('h2')||{}).textContent||'Apps',text:'',href:seiteUrl('/',L)+'#apps',el:apps,art:'seite'});
-      if(band) add({id:'home|ueber',key:'HOME:ueber',ort:X.web,titel:(band.querySelector('h3')||{}).textContent,text:(band.querySelector('.band-text')||{}).textContent,href:zu('/','home|ueber'),el:band,art:'abschnitt'}); }
+      if(band) add({id:'home|ueber',key:'HOME:ueber',ort:X.web,titel:(band.querySelector('h3')||band.querySelector('.label')||{}).textContent,text:(band.querySelector('.band-text')||{}).textContent,href:zu('/','home|ueber'),el:band,art:'abschnitt'}); }
     const kon=doc.getElementById('page-contact');
     if(kon) add({id:'kontakt',key:'HOME:kontakt',ort:X.web,art:'kontakt',titel:(kon.querySelector('h1')||{}).textContent,text:(kon.querySelector('.c-card-h')||{}).textContent,href:seiteUrl('/kontakt/',L),el:kon.querySelector('h1')});
     [['page-privacy','datenschutz','/datenschutz/'],['page-impressum','impressum','/impressum/']].forEach(([pid,k,P])=>{ const pg=doc.getElementById(pid); if(!pg) return;
