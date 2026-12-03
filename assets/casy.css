@@ -246,7 +246,6 @@ footer .wrap.foot-tm-row{height:auto;display:block;padding:0 0 28px;margin-top:-
 .card{border:1px solid var(--line);border-radius:var(--r-md);background:var(--surface);overflow:hidden;box-shadow:var(--shadow-soft);cursor:pointer;transition:transform .25s,box-shadow .25s;text-align:left;display:flex;flex-direction:column}
 .card:hover{transform:translateY(-3px);box-shadow:0 2px 4px rgba(11,16,32,.05),0 28px 60px -20px rgba(11,16,32,.22)}
 .card-main{display:flex;flex-direction:column;flex:1}
-.card p.card-price{padding-top:8px;font-size:14px;color:var(--muted)}
 .card-get{display:flex;justify-content:center;padding:0 22px 22px}
 .card-h{padding:22px 22px 0;display:flex;flex-wrap:wrap;gap:16px;align-items:center}
 .icon{width:58px;height:58px;border-radius:15px;display:grid;place-items:center;flex:none;box-shadow:inset 0 0 0 1px rgba(0,0,0,.06)}
