@@ -249,11 +249,11 @@ footer .wrap.foot-tm-row{height:auto;display:block;padding:0 0 28px;margin-top:-
 .card:has(.card-main){cursor:default}
 .card:has(.card-main):hover{transform:none;box-shadow:var(--shadow-soft)}
 .card-main:hover{background:color-mix(in srgb,var(--ink) 4%,transparent)}
-.card-main .shot{margin-bottom:0}
+.card-main .shot{margin-bottom:18px}
 .mehr{padding:10px 22px 0;font-size:14px;font-weight:500;color:var(--muted);transition:color .2s}
 .card-main:hover .mehr{color:var(--accent-ink)}
 .card-main:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
-.card-foot{display:flex;justify-content:center;padding:18px 22px;border-top:1px solid var(--line);margin-top:18px}
+.card-foot{display:flex;justify-content:center;padding:18px 22px;border-top:1px solid var(--line)}
 .card-foot .ad-badge{transition:transform .2s,box-shadow .2s}
 .card-foot .ad-badge:hover{transform:translateY(-2px);box-shadow:0 10px 22px -8px rgba(0,0,0,.45)}
 .card-foot .ad-badge:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
