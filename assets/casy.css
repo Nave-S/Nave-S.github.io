@@ -697,6 +697,7 @@ html[data-theme="dark"] .ad-qr-pop img{background:#fff;padding:10px;border-radiu
 .ad-kauf h3{font-size:clamp(24px,3vw,32px);margin-bottom:20px}
 .ad-kauf ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
 .ad-kauf li{background:var(--bg-soft);border:1px solid var(--line);border-radius:var(--r-md);padding:24px}
+.ad-kauf li img{display:block;width:100%;height:auto;border-radius:12px;margin-bottom:20px}
 .ad-kauf-k{display:block;font-size:14px;font-weight:600;color:var(--accent-ink);margin-bottom:6px}
 .ad-kauf h4{font-size:20px;font-weight:600;line-height:1.3;margin:0 0 10px}
 .ad-kauf .ad-kauf-s{max-width:none;margin-top:22px}
