@@ -155,7 +155,7 @@
      oder Klick daneben schliesst. data-gross am Bild: groessere Datei, geladen erst beim Oeffnen; bis sie da ist,
      steht das kleine Bild. */
   (function(){
-    const boxen=[...document.querySelectorAll('.ad-gal')]; if(!boxen.length) return;
+    const boxen=[...document.querySelectorAll('.ad-gal, .ad-kauf ul')]; if(!boxen.length) return;
     const breit=matchMedia('(min-width:561px)');
     const T=en ? {label:'Enlarged screenshot', zu:'Close', vor:'Next screenshot', zurueck:'Previous screenshot', von:' of ', tipp:'Click to enlarge'}
                : {label:'Bild vergrößert', zu:'Schließen', vor:'Nächstes Bild', zurueck:'Vorheriges Bild', von:' von ', tipp:'Zum Vergrößern klicken'};
@@ -178,7 +178,7 @@
       const eins=reihe.length<2; zurueck.hidden=eins; vor.hidden=eins;
     }
     function oeffnen(q){
-      reihe=[...q.closest('.ad-gal').querySelectorAll('img')]; i=reihe.indexOf(q); ausloeser=q;
+      reihe=[...q.closest('.ad-gal, .ad-kauf ul').querySelectorAll('img')]; i=reihe.indexOf(q); ausloeser=q;
       dlg.hidden=false; document.documentElement.classList.add('lupe-offen'); zeigen(); zu.focus();
     }
     function schliessen(){
@@ -484,7 +484,7 @@
       const pg=doc.getElementById(pid); if(!pg) return; const B=APPBASIS[slug];
       add({id:pid+'|app',key:'APP:'+name,ort:'App',titel:name,text:((pg.querySelector('.ad-claim')||{}).textContent||'')+' '+((pg.querySelector('.ad-desc')||{}).textContent||''),
         href:seiteUrl(B,L),el:pg.querySelector('.ad-name'),art:'app'});
-      pg.querySelectorAll('.ad-panel[data-view="overview"] .ad-sec').forEach((sec,i)=>{ const h=sec.querySelector('h3'); if(!h) return; const id=pid+'|ov|'+i;
+      pg.querySelectorAll('.ad-panel[data-view="overview"] :is(.ad-sec, .ad-kauf)').forEach((sec,i)=>{ const h=sec.querySelector('h3'); if(!h) return; const id=pid+'|ov|'+i;
         add({id,ort:name+' · '+X.ov,titel:suchText(h),text:(sec.querySelector('p')||{}).textContent,href:zu(B,id),el:sec,art:'abschnitt'}); });
       ['datenschutz','support','hinweise','impressum'].forEach(v=>{
         const pan=pg.querySelector('.ad-panel[data-view="'+v+'"]'); if(!pan) return; const t=pan.querySelector('.ad-doc-title'), P=B+VIEWPFAD[v];
