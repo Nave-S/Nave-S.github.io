@@ -704,9 +704,16 @@ html[data-theme="dark"] .ad-qr-pop img{background:#fff;padding:10px;border-radiu
 .ad-kauf-s b{color:var(--ink);font-weight:600}
 .ad-kauf .ad-kauf-f{max-width:60em;margin-top:8px;font-size:14px}
 .ad-kauf img.lupe-ziel{cursor:zoom-in}
-/* Phone: swipe band, the next step peeks in */
+/* Phone: one whole step per view, switch above it (built by casy.js) */
+.ad-kauf-wahl{display:none}
 @media (max-width:560px){
-  .ad-kauf ul{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:76%;gap:20px;overflow-x:auto;scroll-snap-type:x proximity;overscroll-behavior-x:contain;scrollbar-width:none}
+  .ad-kauf h3{margin-bottom:16px}
+  .ad-kauf-wahl{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:4px;padding:4px;margin-bottom:24px;background:var(--bg);border:1px solid var(--line);border-radius:999px}
+  .ad-kauf-wahl button{min-height:44px;padding:0 6px;border-radius:999px;font-size:15px;font-weight:600;color:var(--card-text)}
+  .ad-kauf-wahl button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+  .ad-kauf ul{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:100%;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-width:none}
   .ad-kauf ul::-webkit-scrollbar{display:none}
-  .ad-kauf li{scroll-snap-align:start}
+  .ad-kauf li{max-width:none;scroll-snap-align:start;scroll-snap-stop:always;text-align:center}
+  .ad-kauf li img{width:min(72%,240px);margin:0 auto 20px}
+  .ad-kauf .ad-kauf-s{margin-top:24px;padding-top:20px;border-top:1px solid var(--line)}
 }

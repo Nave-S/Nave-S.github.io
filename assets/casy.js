@@ -147,6 +147,15 @@
     },{passive:true});
     return {render};
   }
+  // ShutterLife purchase steps on the phone: a switch above the band, one whole step per view
+  document.querySelectorAll('.ad-kauf ul').forEach(ul=>{
+    const li=[...ul.children], wahl=document.createElement('div');
+    wahl.className='ad-kauf-wahl'; wahl.setAttribute('role','group'); wahl.setAttribute('aria-label',ul.parentElement.querySelector('h3').textContent);
+    const kn=li.map(l=>{ const b=document.createElement('button'); b.type='button'; b.textContent=l.dataset.kurz;
+      b.addEventListener('click',()=>ul.scrollTo({left:l.offsetLeft-li[0].offsetLeft,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})); wahl.append(b); return b; });
+    const stand=()=>{ const i=Math.min(li.length-1,Math.round(ul.scrollLeft/(ul.clientWidth+20))); kn.forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j))); };
+    ul.addEventListener('scroll',stand,{passive:true}); stand(); ul.before(wahl);
+  });
   const adGals=[...document.querySelectorAll('.ad-gal-box')].map(makeGal).filter(Boolean);
 
   /* Grossansicht der Galerie (Owner 16.11.2026: am Monitor sind die Bilder zu klein). Nur ab 561 px, also Rechner
