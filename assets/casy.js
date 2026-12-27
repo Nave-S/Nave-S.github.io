@@ -3,7 +3,8 @@
   'use strict';
 
   /* Gemeinsam genutzt: Sprache der Seite, „Bewegung reduzieren", Kontaktadresse */
-  const lang=document.documentElement.lang==='en' ? 'en' : 'de', en=lang==='en';
+  // Oberflaechentexte gibt es auf Deutsch und Englisch; jede andere Sprache (es …) bekommt die englischen
+  const lang=document.documentElement.lang==='de' ? 'de' : 'en', en=lang==='en';
   const bewegungAus=matchMedia('(prefers-reduced-motion: reduce)'), reducedMotion=()=>bewegungAus.matches;
   const MAIL='support@casystudio.com';
   // Safari vor Version 14 kennt an MediaQueryList nur addListener
@@ -116,7 +117,8 @@
     function render(){
       const a=page*per+1, b=Math.min(a+per-1,imgs.length);
       const span = a===b ? String(a) : a+'–'+b;
-      count.textContent=(en?(a===b?'Screenshot ':'Screenshots '):(a===b?'Bild ':'Bilder '))+span+(en?' of ':' von ')+imgs.length;
+      const es=document.documentElement.lang==='es';
+      count.textContent=(es?(a===b?'Captura ':'Capturas '):en?(a===b?'Screenshot ':'Screenshots '):(a===b?'Bild ':'Bilder '))+span+(es?' de ':en?' of ':' von ')+imgs.length;
       prev.disabled=page===0; next.disabled=page===pagesN-1;
     }
     // Ziel einer Seite: bei zwei Geraeten die linke Kante des ersten Bildes, bei einem Geraet
@@ -357,7 +359,32 @@
   /* Sprachwahl merken (localStorage casy_lang, steht so in der Datenschutzerklaerung Abschnitt 6).
      Das Umleiten beim Laden macht casy-kopf.js, bevor die Seite zeichnet. Beim Wechsel bleibt die Scrollposition,
      damit die Seite nicht springt: sie reist im Adressanker mit (#y=…) und wird hier wieder eingenommen. */
-  document.querySelectorAll('header .lang a').forEach(a=>a.addEventListener('click',e=>{
+  document.querySelectorAll('.lang-menu').forEach(d=>{
+    const knopf=d.querySelector('summary');
+    schliessenVonAussen(d, ()=>d.open, ()=>{ d.open=false; }, knopf);
+  });
+  /* Hinweis statt Umleitung: Hat die Browsersprache eine eigene Fassung dieser Seite und hat noch niemand
+     selbst gewaehlt, steht oben eine schmale Zeile. Wegklicken merkt die Sprache dieser Seite als Wahl. */
+  (function(){
+    const seite=document.documentElement.lang;
+    let gewaehlt=null; try{ gewaehlt=localStorage.getItem('casy_lang'); }catch(e){ return; }
+    if(gewaehlt) return;
+    const nav=((navigator.languages&&navigator.languages[0])||navigator.language||'').slice(0,2).toLowerCase();
+    if(!nav || nav===seite || nav==='de') return;   // Deutsch leitet casy-kopf.js wie bisher selbst um
+    const ziel=document.querySelector('.lang-menu a[lang="'+nav+'"]'); if(!ziel) return;
+    const TXT={es:['Esta página también está en español.','Ver en español','Cerrar'],
+               en:['This page is also available in English.','View in English','Close']}[nav];
+    if(!TXT) return;
+    const z=document.createElement('div'); z.className='sprach-tipp'; z.lang=nav;
+    z.innerHTML='<span></span><a></a><button type="button">&times;</button>';
+    z.querySelector('span').textContent=TXT[0];
+    const a=z.querySelector('a'); a.textContent=TXT[1]; a.href=ziel.getAttribute('href'); a.hreflang=nav;
+    a.addEventListener('click',()=>{ try{ localStorage.setItem('casy_lang',nav); }catch(e){} });
+    const b=z.querySelector('button'); b.setAttribute('aria-label',TXT[2]);
+    b.addEventListener('click',()=>{ try{ localStorage.setItem('casy_lang',seite); }catch(e){} z.remove(); });
+    document.body.insertBefore(z,document.body.firstChild);
+  })();
+  document.querySelectorAll('.lang-menu a').forEach(a=>a.addEventListener('click',e=>{
     try{ localStorage.setItem('casy_lang', a.getAttribute('lang')); }catch(err){}
     if(window.scrollY>0 && !location.hash && !eigenerKlick(e)){ e.preventDefault(); location.href=a.getAttribute('href')+'#y='+Math.round(window.scrollY); }
   }));

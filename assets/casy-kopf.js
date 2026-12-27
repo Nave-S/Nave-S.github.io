@@ -1,5 +1,5 @@
 /* Casy Studio: laeuft im <head>, bevor die Seite zeichnet.
-   1. Sprache: Wer DE oder EN gewaehlt hat, landet auf derselben Seite in seiner Sprache
+   1. Sprache: Wer eine Sprache gewaehlt hat (de, en, es …), landet auf derselben Seite in seiner Sprache
       (localStorage casy_lang, siehe Datenschutzerklaerung Abschnitt 6). Englisch ist index.html bzw. der Ordner, Deutsch de.html.
       Beim ersten Besuch ohne Wahl entscheidet die Browsersprache; gespeichert wird erst, wenn jemand selbst umschaltet.
       Ist der Speicher gesperrt (privates Fenster), gibt es keine Automatik.
@@ -23,7 +23,12 @@
     // location.origin als Zeichenkette davor: so bleibt das Ziel auf dieser Domain, auch wenn der Pfad mit // beginnt
     if(de){ location.replace(location.origin+de+location.search+location.hash); return; }
   }
-  if(saved==='en' && isDe){ location.replace(location.origin+path.replace(/de\.html$/,'')+location.search+location.hash); return; }
+  // Gewaehlte Sprache: Gibt es diese Seite darin (hreflang im Kopf), dorthin; sonst bleibt die Seite, wie sie ist.
+  var cur=document.documentElement.lang;
+  if(saved && saved!==cur){
+    var alt=document.querySelector('link[rel="alternate"][hreflang="'+saved+'"]');
+    if(alt){ var u=new URL(alt.href); if(u.pathname!==path) location.replace(location.origin+u.pathname+location.search+location.hash); }
+  }
 })();
 (function(){
   var choice='system', mq=matchMedia('(prefers-color-scheme: dark)'), root=document.documentElement;
