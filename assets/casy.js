@@ -3,8 +3,9 @@
   'use strict';
 
   /* Gemeinsam genutzt: Sprache der Seite, „Bewegung reduzieren", Kontaktadresse */
-  // Oberflaechentexte gibt es auf Deutsch und Englisch; jede andere Sprache (es …) bekommt die englischen
-  const lang=document.documentElement.lang==='de' ? 'de' : 'en', en=lang==='en';
+  // Oberflaechentexte gibt es auf Deutsch, Englisch und Spanisch; jede andere Sprache bekommt die englischen
+  const lang=['de','es'].includes(document.documentElement.lang) ? document.documentElement.lang : 'en';
+  const wort=(en,de,es)=>lang==='de' ? de : lang==='es' ? es : en;
   const bewegungAus=matchMedia('(prefers-reduced-motion: reduce)'), reducedMotion=()=>bewegungAus.matches;
   const MAIL='support@casystudio.com';
   // Safari vor Version 14 kennt an MediaQueryList nur addListener
@@ -40,7 +41,7 @@
       const knopf=l.querySelector('.tun');
       if(aktion){ knopf.hidden=false; knopf.textContent=aktion.text; knopf.onclick=aktion.tun; }
       else { knopf.hidden=true; knopf.onclick=null; }
-      l.querySelector('.zu').setAttribute('aria-label', en?'Dismiss':'Schließen');
+      l.querySelector('.zu').setAttribute('aria-label', wort('Dismiss','Schließen','Cerrar'));
       l.classList.add('an');
       clearTimeout(schliessTimer);
       if(dauer) schliessTimer=setTimeout(verbergen, dauer);
@@ -54,9 +55,10 @@
     let schonGemeldet=false;
     function skriptfehler(){
       if(schonGemeldet) return; schonGemeldet=true;
-      zeigen(en ? 'Something on this page did not work. Reloading usually helps.'
-                  : 'Etwas auf dieser Seite hat nicht funktioniert. Meist hilft ein Neuladen.',
-             {text: en?'Reload':'Neu laden', tun:()=>location.reload()}, 0);
+      zeigen(wort('Something on this page did not work. Reloading usually helps.',
+                  'Etwas auf dieser Seite hat nicht funktioniert. Meist hilft ein Neuladen.',
+                  'Algo en esta página no ha funcionado. Normalmente ayuda volver a cargarla.'),
+             {text: wort('Reload','Neu laden','Volver a cargar'), tun:()=>location.reload()}, 0);
     }
     // nur Fehler aus unseren eigenen Skripten; Browser-Erweiterungen melden sich mit fremder Adresse
     addEventListener('error', e=>{ if(e && e.target && e.target!==window) return; if(e.filename && !e.filename.startsWith(location.origin+'/assets/')) return; skriptfehler(); }, true);
@@ -65,8 +67,9 @@
     /* 2 · Kein Netz: die Seite laeuft weiter, App Store und QR brauchen aber eine Verbindung */
     function netzlage(){
       if(navigator.onLine===false){
-        zeigen(en ? 'No internet connection. The page keeps working, links to the App Store do not.'
-                    : 'Keine Internetverbindung. Die Seite funktioniert weiter, Links zum App Store nicht.', null, 0);
+        zeigen(wort('No internet connection. The page keeps working, links to the App Store do not.',
+                    'Keine Internetverbindung. Die Seite funktioniert weiter, Links zum App Store nicht.',
+                    'Sin conexión a internet. La página sigue funcionando; los enlaces al App Store, no.'), null, 0);
       } else verbergen();
     }
     addEventListener('offline', netzlage); addEventListener('online', netzlage);
@@ -92,11 +95,12 @@
       if(!a) return;
       const adresse=decodeURIComponent(a.getAttribute('href').slice(7).split('?')[0]);
       setTimeout(()=>{
-        zeigen(en ? 'Your mail app should have opened. If not, write to '+adresse
-                    : 'Dein Mailprogramm sollte sich geöffnet haben. Falls nicht, schreib an '+adresse,
-               {text: en?'Copy address':'Adresse kopieren', tun:()=>{
-                  const fertig=()=>zeigen(en?'Address copied.':'Adresse kopiert.', null, 2600);
-                  const misslungen=()=>zeigen((en?'Copying did not work. The address is ':'Kopieren hat nicht geklappt. Die Adresse lautet ')+adresse, null, 7000);
+        zeigen(wort('Your mail app should have opened. If not, write to ',
+                    'Dein Mailprogramm sollte sich geöffnet haben. Falls nicht, schreib an ',
+                    'Tu app de correo debería haberse abierto. Si no, escribe a ')+adresse,
+               {text: wort('Copy address','Adresse kopieren','Copiar dirección'), tun:()=>{
+                  const fertig=()=>zeigen(wort('Address copied.','Adresse kopiert.','Dirección copiada.'), null, 2600);
+                  const misslungen=()=>zeigen(wort('Copying did not work. The address is ','Kopieren hat nicht geklappt. Die Adresse lautet ','No se ha podido copiar. La dirección es ')+adresse, null, 7000);
                   if(navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(adresse).then(fertig, misslungen);
                   else misslungen();
                }}, 9000);
@@ -117,8 +121,7 @@
     function render(){
       const a=page*per+1, b=Math.min(a+per-1,imgs.length);
       const span = a===b ? String(a) : a+'–'+b;
-      const es=document.documentElement.lang==='es';
-      count.textContent=(es?(a===b?'Captura ':'Capturas '):en?(a===b?'Screenshot ':'Screenshots '):(a===b?'Bild ':'Bilder '))+span+(es?' de ':en?' of ':' von ')+imgs.length;
+      count.textContent=(a===b?wort('Screenshot ','Bild ','Captura '):wort('Screenshots ','Bilder ','Capturas '))+span+wort(' of ',' von ',' de ')+imgs.length;
       prev.disabled=page===0; next.disabled=page===pagesN-1;
     }
     // Ziel einer Seite: bei zwei Geraeten die linke Kante des ersten Bildes, bei einem Geraet
@@ -168,8 +171,9 @@
   (function(){
     const boxen=[...document.querySelectorAll('.ad-gal, .ad-kauf ul')]; if(!boxen.length) return;
     const breit=matchMedia('(min-width:561px)');
-    const T=en ? {label:'Enlarged screenshot', zu:'Close', vor:'Next screenshot', zurueck:'Previous screenshot', von:' of ', tipp:'Click to enlarge'}
-               : {label:'Bild vergrößert', zu:'Schließen', vor:'Nächstes Bild', zurueck:'Vorheriges Bild', von:' von ', tipp:'Zum Vergrößern klicken'};
+    const T=wort({label:'Enlarged screenshot', zu:'Close', vor:'Next screenshot', zurueck:'Previous screenshot', von:' of ', tipp:'Click to enlarge'},
+                 {label:'Bild vergrößert', zu:'Schließen', vor:'Nächstes Bild', zurueck:'Vorheriges Bild', von:' von ', tipp:'Zum Vergrößern klicken'},
+                 {label:'Captura ampliada', zu:'Cerrar', vor:'Captura siguiente', zurueck:'Captura anterior', von:' de ', tipp:'Haz clic para ampliar'});
     const pfeil=d=>'<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="'+d+'"/></svg>';
     const dlg=document.createElement('div');
     dlg.className='lupe'; dlg.hidden=true; dlg.setAttribute('role','dialog'); dlg.setAttribute('aria-modal','true'); dlg.setAttribute('aria-label',T.label);
@@ -350,7 +354,7 @@
   }));
 
   // Kontakt: der Knopf traegt den Betreff, sonst passiert hier nichts mehr.
-  const SUBJ={de:'Hallo Casy Studio',en:'Hello Casy Studio'};
+  const SUBJ={de:'Hallo Casy Studio',en:'Hello Casy Studio',es:'Hola, Casy Studio'};
   const mailDirect=document.getElementById('mailto-direct');
   if(mailDirect) mailDirect.addEventListener('click',function(){
     this.href='mailto:'+MAIL+'?subject='+encodeURIComponent(SUBJ[lang]);
@@ -469,13 +473,56 @@
         bsp:['How many shots has my camera taken?','Camera not recognized','Restore purchase','Timer on the watch'],
         nix:'We found nothing for that.',nix2:'Try other words, or ask us directly. We answer personally.',frag:'Ask us directly',lade:'Preparing search …',
         treffer:n=>n===1?'1 result':n+' results',ov:'Overview',support:'Support',datenschutz:'Privacy',hinweise:'App Notes',impressum:'Legal Notice',
-        web:'Website',betreff:'Question from casystudio.com',body:q=>'I searched the website for: '+q+'\n\n'}
+        web:'Website',betreff:'Question from casystudio.com',body:q=>'I searched the website for: '+q+'\n\n'},
+    es:{label:'Buscar',ph:'¿Qué estás buscando?',zu:'Cerrar',start:'Describe simplemente lo que buscas. Por ejemplo:',
+        bsp:['¿Cuántos disparos tiene mi cámara?','No reconoce mi cámara','Restaurar compra','Temporizador en el reloj'],
+        nix:'No hemos encontrado nada sobre eso.',nix2:'Prueba con otras palabras o pregúntanos directamente. Respondemos personalmente, en inglés o alemán.',frag:'Pregúntanos',lade:'Preparando la búsqueda …',
+        treffer:n=>n===1?'1 resultado':n+' resultados',ov:'Resumen',support:'Soporte',datenschutz:'Privacidad',hinweise:'Notas de la app',impressum:'Aviso legal',
+        web:'Sitio web',betreff:'Pregunta desde casystudio.com',body:q=>'He buscado en el sitio web: '+q+'\n\n'}
+  };
+  // Spanische Umschreibungen, Schluessel wie oben die deutsche Ueberschrift; auf spanischen Seiten zusaetzlich zu UMSCHR
+  const UMSCHR_ES={
+    'APP:ShutterLife':'requisitos numero de disparos contador obturador obturaciones cuantas fotos ha hecho camara usada segunda mano comprar vender desgaste',
+    'APP:SQNZ':'temporizador intervalos cronometro entrenamiento gimnasio boxeo circuito tabata cuenta atras',
+    'Welche Kameras werden unterstützt?':'lista de camaras modelos funciona con mi camara compatible compatibles',
+    'Warum zeigt meine Kamera keinen Auslösezähler?':'no reconoce mi camara no detecta no aparece numero no funciona no muestra nada movil reflex',
+    'Wie genau ist der Auslösezähler?':'exacto fiable precision valor incorrecto',
+    'Welche Dateiformate werden unterstützt?':'formatos archivo raw jpeg',
+    'Braucht ShutterLife eine Internetverbindung?':'sin conexion internet wifi subir servidor',
+    'Was bedeutet „Bearbeitungssoftware in der Datei vermerkt“?':'mensaje error foto editada lightroom photoshop whatsapp original',
+    'Was prüft die Kaufprüfung?':'revision de compra comparar varias fotos vendedor estafa segunda mano numero de serie',
+    'Wie lösche ich meinen Messverlauf?':'borrar historial eliminar lecturas',
+    'Deine Kamera fehlt?':'no reconoce mi camara falta anadir enviar fotos firmware',
+    'So kommen die Fotos in die App':'como se usa importar abrir compartir fotos instrucciones primeros pasos',
+    'Wie erstelle ich einen Timer?':'crear nuevo temporizador anadir',
+    'Wie funktioniert die KI-Hilfe beim Erstellen?':'ia inteligencia artificial chatgpt claude texto',
+    'Wie synchronisiere ich mit der Apple Watch?':'reloj conectar sincronizar enlazar temporizador en el reloj',
+    'Pausiert der Timer automatisch bei einem Anruf?':'llamada telefono suena interrumpir',
+    'Wie teile ich einen Timer oder Flow?':'compartir enviar amigos archivo',
+    'Wie stelle ich meinen Kauf wieder her?':'restaurar compra premium perdido iphone nuevo pagado',
+    'Ist Premium ein Abo?':'suscripcion precio coste pagar cancelar mensual',
+    'Wie lösche ich meine Daten?':'borrar datos restablecer eliminar todo',
+    'Braucht SQNZ eine Internetverbindung?':'sin conexion internet wifi modo avion',
+    'Fehlt auf älteren Geräten etwas?':'que iphone necesito requisitos compatible antiguo viejo',
+    'Kostenlos und Premium':'gratis precio coste que incluye diferencia',
+    'Ton, Sprache, Haptik':'sonido voz vibracion volumen avisos',
+    'Auch bei gesperrtem Bildschirm':'pantalla bloqueada segundo plano widget',
+    'Apple Watch':'reloj muneca',
+    'DOC:datenschutz':'politica de privacidad rgpd datos',
+    'DOC:support':'ayuda contacto problema preguntas',
+    'DOC:hinweise':'condiciones de uso terminos',
+    'DOC:impressum':'aviso legal direccion proveedor',
+    'HOME:kontakt':'contacto correo escribir',
+    'HOME:ueber':'quienes sois sobre nosotros estudio',
+    'HOME:datenschutz':'privacidad sitio web cookies',
+    'HOME:impressum':'aviso legal direccion proveedor'
   };
   // Durch suchNorm wie die Anfrage selbst, sonst greifen Woerter wie „does" (wird zu „dos") nie
   const STOPP=new Set(suchNorm('der die das den dem des ein eine einen einem einer eines und oder aber ist sind war bin bist wie was wo wann warum wieso weshalb welche welcher welches '+
     'ich mein meine meinen meinem meiner mir mich du dein deine dir dich es er sie wir ihr man kann konnen muss soll will mit von vom zu zum zur im in ins auf fur '+
     'bei nicht kein keine keinen noch schon auch nur mal denn dass bitte gibt geht hat habe haben hast wird werden wurde so da dann als am an aus uber um wenn ob sich hier '+
-    'the a an is are was be how what where why when which i my me mine do does did can could to of in on for with and or not no it its you your we our this that there have has').split(' '));
+    'the a an is are was be how what where why when which i my me mine do does did can could to of in on for with and or not no it its you your we our this that there have has '+
+    'el la los las un una unos unas de del y o que como donde cuando cual cuales es son mi mis tu tus su yo me te se lo le en con por para sin al a hay tiene tengo puedo puede').split(' '));
   function suchNorm(t){
     return (t||'').toLowerCase().replace(/ä|ae/g,'a').replace(/ö|oe/g,'o').replace(/ü|ue/g,'u').replace(/ß/g,'ss')
       .normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,' ').trim();
@@ -504,14 +551,14 @@
   const suchText=el=>{ if(!el) return ''; const c=el.cloneNode(true); c.querySelectorAll('.soon-pill').forEach(x=>x.remove()); return c.textContent.trim(); };
   /* Jede Adresse ist eine eigene Datei. Beim ersten Oeffnen der Suche holt das Skript die
      Nachbarseiten derselben Website (fetch, gleicher Server, kein Dritter) und baut daraus den Index; so bleibt er
-     immer auf dem Stand der Dateien, und es gibt keine zweite Liste, die man pflegen muss. Auf Englisch kommen die
+     immer auf dem Stand der Dateien, und es gibt keine zweite Liste, die man pflegen muss. Auf Englisch und Spanisch kommen die
      deutschen Seiten dazu, weil die Umschreibungen an den deutschen Ueberschriften haengen (gleiche Position). */
   const SEITEN=['/','/kontakt/','/datenschutz/','/impressum/',
     '/shutterlife/','/shutterlife/privacy/','/shutterlife/support/','/shutterlife/terms/','/shutterlife/impressum/',
     '/sequenz/','/sequenz/privacy/','/sequenz/support/','/sequenz/terms/','/sequenz/impressum/'];
   const APPBASIS={shutterlife:'/shutterlife/',sqnz:'/sequenz/'}, VIEWPFAD={overview:'',datenschutz:'privacy/',support:'support/',hinweise:'terms/',impressum:'impressum/'};
-  const seiteUrl=(p,L)=>p+(L==='de'?'de.html':'');
-  const hierPfad=location.pathname.replace(/(index|de)\.html$/,'');
+  const seiteUrl=(p,L)=>p+(L==='en'?'':L+'.html');
+  const hierPfad=location.pathname.replace(/(index|de|es)\.html$/,'');
   function suchSammeln(doc, L){
     const X=SUCH_TXT[L], out=[], eigen=doc===document;
     const add=o=>{ o.text=(o.text||'').replace(/\s+/g,' ').trim(); if(!eigen) o.el=null; out.push(o); };
@@ -545,7 +592,7 @@
   }
   function suchVorbereiten(out, suchDE){
     out.forEach(o=>{
-      const de=suchDE&&suchDE[o.id], syn=UMSCHR[o.key]||UMSCHR[(de||o.titel||'').trim()]||'';
+      const de=suchDE&&suchDE[o.id], k=UMSCHR[o.key]?o.key:(de||o.titel||'').trim(), syn=(UMSCHR[k]||'')+(lang==='es'?' '+(UMSCHR_ES[k]||''):'');
       o.fT=suchWoerter(o.titel+' '+(de&&de!==o.titel?de:'')); o.fS=suchWoerter(syn); o.fB=suchWoerter(o.text); o.synN=suchNorm(syn);
     });
     return out;
@@ -560,7 +607,7 @@
   }
   let suchIndex=null, unvollstaendig=false;
   function suchIndexHolen(){
-    if(!suchIndex) suchIndex=Promise.all([seitenLaden(lang), en?seitenLaden('de'):null]).then(([out,de])=>{
+    if(!suchIndex) suchIndex=Promise.all([seitenLaden(lang), lang!=='de'?seitenLaden('de'):null]).then(([out,de])=>{
       if(unvollstaendig){ suchIndex=null; unvollstaendig=false; } // ohne Netz geladen: beim naechsten Oeffnen neu holen
       const suchDE={}; (de||out).forEach(o=>{ suchDE[o.id]=(o.titel||'').trim(); });
       return suchVorbereiten(out, suchDE);
@@ -708,7 +755,7 @@
       return ['groupA', fitsB()&&'groupB', macDa&&macH>=200&&'mac', 'ipad', 'iphone', 'ipadsq', 'watch'].filter(Boolean);   // Apple: einzeln mindestens 200 px
     }
     function labels(){
-      pauseBtn.setAttribute('aria-label', mode==='run' ? (en?'Pause switching':'Wechsel anhalten') : (en?'Resume switching':'Wechsel fortsetzen'));
+      pauseBtn.setAttribute('aria-label', mode==='run' ? wort('Pause switching','Wechsel anhalten','Pausar el cambio') : wort('Resume switching','Wechsel fortsetzen','Reanudar el cambio'));
       cap.setAttribute('aria-live', mode==='run'?'off':'polite');
       rot.classList.toggle('paused', mode!=='run');
     }
@@ -719,8 +766,8 @@
       states=available(); if(i>=states.length) i=0;
       dotsBox.innerHTML='';
       states.forEach((s,k)=>{const b=document.createElement('button');b.type='button';
-        const nm=s==='groupA'?(en?'Mac and iPad':'Mac und iPad'):s==='groupB'?(en?'iPhone and Apple Watch':'iPhone und Apple Watch'):NAMES[s];
-        b.setAttribute('aria-label',en?('Show '+nm):(nm+' zeigen'));
+        const nm=s==='groupA'?wort('Mac and iPad','Mac und iPad','Mac y iPad'):s==='groupB'?wort('iPhone and Apple Watch','iPhone und Apple Watch','iPhone y Apple Watch'):NAMES[s];
+        b.setAttribute('aria-label',wort('Show '+nm, nm+' zeigen', 'Mostrar '+nm));
         b.addEventListener('click',()=>{ mode='stop'; clearTimeout(tHandle); tHandle=null; go(k); });
         dotsBox.appendChild(b);});
       render();

@@ -6,6 +6,7 @@
         <lastmod>2026-12-16</lastmod>
         <xhtml:link rel="alternate" hreflang="en" href="https://casystudio.com/"/>
         <xhtml:link rel="alternate" hreflang="de" href="https://casystudio.com/de.html"/>
+        <xhtml:link rel="alternate" hreflang="es" href="https://casystudio.com/es.html"/>
         <xhtml:link rel="alternate" hreflang="x-default" href="https://casystudio.com/"/>
         <changefreq>monthly</changefreq>
         <priority>1.0</priority>
@@ -15,6 +16,17 @@
         <lastmod>2026-12-16</lastmod>
         <xhtml:link rel="alternate" hreflang="en" href="https://casystudio.com/"/>
         <xhtml:link rel="alternate" hreflang="de" href="https://casystudio.com/de.html"/>
+        <xhtml:link rel="alternate" hreflang="es" href="https://casystudio.com/es.html"/>
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://casystudio.com/"/>
+        <changefreq>monthly</changefreq>
+        <priority>1.0</priority>
+    </url>
+    <url>
+        <loc>https://casystudio.com/es.html</loc>
+        <lastmod>2026-12-27</lastmod>
+        <xhtml:link rel="alternate" hreflang="en" href="https://casystudio.com/"/>
+        <xhtml:link rel="alternate" hreflang="de" href="https://casystudio.com/de.html"/>
+        <xhtml:link rel="alternate" hreflang="es" href="https://casystudio.com/es.html"/>
         <xhtml:link rel="alternate" hreflang="x-default" href="https://casystudio.com/"/>
         <changefreq>monthly</changefreq>
         <priority>1.0</priority>
@@ -54,6 +66,7 @@
         <lastmod>2026-12-08</lastmod>
         <xhtml:link rel="alternate" hreflang="en" href="https://casystudio.com/sequenz/"/>
         <xhtml:link rel="alternate" hreflang="de" href="https://casystudio.com/sequenz/de.html"/>
+        <xhtml:link rel="alternate" hreflang="es" href="https://casystudio.com/sequenz/es.html"/>
         <xhtml:link rel="alternate" hreflang="x-default" href="https://casystudio.com/sequenz/"/>
         <changefreq>monthly</changefreq>
         <priority>0.8</priority>
@@ -63,6 +76,17 @@
         <lastmod>2026-12-08</lastmod>
         <xhtml:link rel="alternate" hreflang="en" href="https://casystudio.com/sequenz/"/>
         <xhtml:link rel="alternate" hreflang="de" href="https://casystudio.com/sequenz/de.html"/>
+        <xhtml:link rel="alternate" hreflang="es" href="https://casystudio.com/sequenz/es.html"/>
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://casystudio.com/sequenz/"/>
+        <changefreq>monthly</changefreq>
+        <priority>0.8</priority>
+    </url>
+    <url>
+        <loc>https://casystudio.com/sequenz/es.html</loc>
+        <lastmod>2026-12-27</lastmod>
+        <xhtml:link rel="alternate" hreflang="en" href="https://casystudio.com/sequenz/"/>
+        <xhtml:link rel="alternate" hreflang="de" href="https://casystudio.com/sequenz/de.html"/>
+        <xhtml:link rel="alternate" hreflang="es" href="https://casystudio.com/sequenz/es.html"/>
         <xhtml:link rel="alternate" hreflang="x-default" href="https://casystudio.com/sequenz/"/>
         <changefreq>monthly</changefreq>
         <priority>0.8</priority>
@@ -72,6 +96,7 @@
         <lastmod>2026-10-29</lastmod>
         <xhtml:link rel="alternate" hreflang="en" href="https://casystudio.com/kontakt/"/>
         <xhtml:link rel="alternate" hreflang="de" href="https://casystudio.com/kontakt/de.html"/>
+        <xhtml:link rel="alternate" hreflang="es" href="https://casystudio.com/kontakt/es.html"/>
         <xhtml:link rel="alternate" hreflang="x-default" href="https://casystudio.com/kontakt/"/>
         <changefreq>yearly</changefreq>
         <priority>0.5</priority>
@@ -81,6 +106,17 @@
         <lastmod>2026-10-29</lastmod>
         <xhtml:link rel="alternate" hreflang="en" href="https://casystudio.com/kontakt/"/>
         <xhtml:link rel="alternate" hreflang="de" href="https://casystudio.com/kontakt/de.html"/>
+        <xhtml:link rel="alternate" hreflang="es" href="https://casystudio.com/kontakt/es.html"/>
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://casystudio.com/kontakt/"/>
+        <changefreq>yearly</changefreq>
+        <priority>0.5</priority>
+    </url>
+    <url>
+        <loc>https://casystudio.com/kontakt/es.html</loc>
+        <lastmod>2026-12-27</lastmod>
+        <xhtml:link rel="alternate" hreflang="en" href="https://casystudio.com/kontakt/"/>
+        <xhtml:link rel="alternate" hreflang="de" href="https://casystudio.com/kontakt/de.html"/>
+        <xhtml:link rel="alternate" hreflang="es" href="https://casystudio.com/kontakt/es.html"/>
         <xhtml:link rel="alternate" hreflang="x-default" href="https://casystudio.com/kontakt/"/>
         <changefreq>yearly</changefreq>
         <priority>0.5</priority>
@@ -120,6 +156,7 @@
         <lastmod>2026-12-26</lastmod>
         <xhtml:link rel="alternate" hreflang="en" href="https://casystudio.com/shutterlife/support/"/>
         <xhtml:link rel="alternate" hreflang="de" href="https://casystudio.com/shutterlife/support/de.html"/>
+        <xhtml:link rel="alternate" hreflang="es" href="https://casystudio.com/shutterlife/support/es.html"/>
         <xhtml:link rel="alternate" hreflang="x-default" href="https://casystudio.com/shutterlife/support/"/>
         <changefreq>monthly</changefreq>
         <priority>0.6</priority>
@@ -129,6 +166,17 @@
         <lastmod>2026-12-26</lastmod>
         <xhtml:link rel="alternate" hreflang="en" href="https://casystudio.com/shutterlife/support/"/>
         <xhtml:link rel="alternate" hreflang="de" href="https://casystudio.com/shutterlife/support/de.html"/>
+        <xhtml:link rel="alternate" hreflang="es" href="https://casystudio.com/shutterlife/support/es.html"/>
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://casystudio.com/shutterlife/support/"/>
+        <changefreq>monthly</changefreq>
+        <priority>0.6</priority>
+    </url>
+    <url>
+        <loc>https://casystudio.com/shutterlife/support/es.html</loc>
+        <lastmod>2026-12-27</lastmod>
+        <xhtml:link rel="alternate" hreflang="en" href="https://casystudio.com/shutterlife/support/"/>
+        <xhtml:link rel="alternate" hreflang="de" href="https://casystudio.com/shutterlife/support/de.html"/>
+        <xhtml:link rel="alternate" hreflang="es" href="https://casystudio.com/shutterlife/support/es.html"/>
         <xhtml:link rel="alternate" hreflang="x-default" href="https://casystudio.com/shutterlife/support/"/>
         <changefreq>monthly</changefreq>
         <priority>0.6</priority>
@@ -168,6 +216,7 @@
         <lastmod>2026-12-15</lastmod>
         <xhtml:link rel="alternate" hreflang="en" href="https://casystudio.com/shutterlife/impressum/"/>
         <xhtml:link rel="alternate" hreflang="de" href="https://casystudio.com/shutterlife/impressum/de.html"/>
+        <xhtml:link rel="alternate" hreflang="es" href="https://casystudio.com/shutterlife/impressum/es.html"/>
         <xhtml:link rel="alternate" hreflang="x-default" href="https://casystudio.com/shutterlife/impressum/"/>
         <changefreq>yearly</changefreq>
         <priority>0.3</priority>
@@ -177,6 +226,17 @@
         <lastmod>2026-12-15</lastmod>
         <xhtml:link rel="alternate" hreflang="en" href="https://casystudio.com/shutterlife/impressum/"/>
         <xhtml:link rel="alternate" hreflang="de" href="https://casystudio.com/shutterlife/impressum/de.html"/>
+        <xhtml:link rel="alternate" hreflang="es" href="https://casystudio.com/shutterlife/impressum/es.html"/>
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://casystudio.com/shutterlife/impressum/"/>
+        <changefreq>yearly</changefreq>
+        <priority>0.3</priority>
+    </url>
+    <url>
+        <loc>https://casystudio.com/shutterlife/impressum/es.html</loc>
+        <lastmod>2026-12-27</lastmod>
+        <xhtml:link rel="alternate" hreflang="en" href="https://casystudio.com/shutterlife/impressum/"/>
+        <xhtml:link rel="alternate" hreflang="de" href="https://casystudio.com/shutterlife/impressum/de.html"/>
+        <xhtml:link rel="alternate" hreflang="es" href="https://casystudio.com/shutterlife/impressum/es.html"/>
         <xhtml:link rel="alternate" hreflang="x-default" href="https://casystudio.com/shutterlife/impressum/"/>
         <changefreq>yearly</changefreq>
         <priority>0.3</priority>
@@ -216,6 +276,7 @@
         <lastmod>2026-12-08</lastmod>
         <xhtml:link rel="alternate" hreflang="en" href="https://casystudio.com/sequenz/support/"/>
         <xhtml:link rel="alternate" hreflang="de" href="https://casystudio.com/sequenz/support/de.html"/>
+        <xhtml:link rel="alternate" hreflang="es" href="https://casystudio.com/sequenz/support/es.html"/>
         <xhtml:link rel="alternate" hreflang="x-default" href="https://casystudio.com/sequenz/support/"/>
         <changefreq>monthly</changefreq>
         <priority>0.6</priority>
@@ -225,6 +286,17 @@
         <lastmod>2026-12-08</lastmod>
         <xhtml:link rel="alternate" hreflang="en" href="https://casystudio.com/sequenz/support/"/>
         <xhtml:link rel="alternate" hreflang="de" href="https://casystudio.com/sequenz/support/de.html"/>
+        <xhtml:link rel="alternate" hreflang="es" href="https://casystudio.com/sequenz/support/es.html"/>
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://casystudio.com/sequenz/support/"/>
+        <changefreq>monthly</changefreq>
+        <priority>0.6</priority>
+    </url>
+    <url>
+        <loc>https://casystudio.com/sequenz/support/es.html</loc>
+        <lastmod>2026-12-27</lastmod>
+        <xhtml:link rel="alternate" hreflang="en" href="https://casystudio.com/sequenz/support/"/>
+        <xhtml:link rel="alternate" hreflang="de" href="https://casystudio.com/sequenz/support/de.html"/>
+        <xhtml:link rel="alternate" hreflang="es" href="https://casystudio.com/sequenz/support/es.html"/>
         <xhtml:link rel="alternate" hreflang="x-default" href="https://casystudio.com/sequenz/support/"/>
         <changefreq>monthly</changefreq>
         <priority>0.6</priority>
@@ -264,6 +336,7 @@
         <lastmod>2026-12-08</lastmod>
         <xhtml:link rel="alternate" hreflang="en" href="https://casystudio.com/sequenz/impressum/"/>
         <xhtml:link rel="alternate" hreflang="de" href="https://casystudio.com/sequenz/impressum/de.html"/>
+        <xhtml:link rel="alternate" hreflang="es" href="https://casystudio.com/sequenz/impressum/es.html"/>
         <xhtml:link rel="alternate" hreflang="x-default" href="https://casystudio.com/sequenz/impressum/"/>
         <changefreq>yearly</changefreq>
         <priority>0.3</priority>
@@ -273,6 +346,17 @@
         <lastmod>2026-12-08</lastmod>
         <xhtml:link rel="alternate" hreflang="en" href="https://casystudio.com/sequenz/impressum/"/>
         <xhtml:link rel="alternate" hreflang="de" href="https://casystudio.com/sequenz/impressum/de.html"/>
+        <xhtml:link rel="alternate" hreflang="es" href="https://casystudio.com/sequenz/impressum/es.html"/>
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://casystudio.com/sequenz/impressum/"/>
+        <changefreq>yearly</changefreq>
+        <priority>0.3</priority>
+    </url>
+    <url>
+        <loc>https://casystudio.com/sequenz/impressum/es.html</loc>
+        <lastmod>2026-12-27</lastmod>
+        <xhtml:link rel="alternate" hreflang="en" href="https://casystudio.com/sequenz/impressum/"/>
+        <xhtml:link rel="alternate" hreflang="de" href="https://casystudio.com/sequenz/impressum/de.html"/>
+        <xhtml:link rel="alternate" hreflang="es" href="https://casystudio.com/sequenz/impressum/es.html"/>
         <xhtml:link rel="alternate" hreflang="x-default" href="https://casystudio.com/sequenz/impressum/"/>
         <changefreq>yearly</changefreq>
         <priority>0.3</priority>
@@ -282,6 +366,7 @@
         <lastmod>2026-12-27</lastmod>
         <xhtml:link rel="alternate" hreflang="en" href="https://casystudio.com/datenschutz/"/>
         <xhtml:link rel="alternate" hreflang="de" href="https://casystudio.com/datenschutz/de.html"/>
+        <xhtml:link rel="alternate" hreflang="es" href="https://casystudio.com/datenschutz/es.html"/>
         <xhtml:link rel="alternate" hreflang="x-default" href="https://casystudio.com/datenschutz/"/>
         <changefreq>yearly</changefreq>
         <priority>0.4</priority>
@@ -291,6 +376,17 @@
         <lastmod>2026-12-27</lastmod>
         <xhtml:link rel="alternate" hreflang="en" href="https://casystudio.com/datenschutz/"/>
         <xhtml:link rel="alternate" hreflang="de" href="https://casystudio.com/datenschutz/de.html"/>
+        <xhtml:link rel="alternate" hreflang="es" href="https://casystudio.com/datenschutz/es.html"/>
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://casystudio.com/datenschutz/"/>
+        <changefreq>yearly</changefreq>
+        <priority>0.4</priority>
+    </url>
+    <url>
+        <loc>https://casystudio.com/datenschutz/es.html</loc>
+        <lastmod>2026-12-27</lastmod>
+        <xhtml:link rel="alternate" hreflang="en" href="https://casystudio.com/datenschutz/"/>
+        <xhtml:link rel="alternate" hreflang="de" href="https://casystudio.com/datenschutz/de.html"/>
+        <xhtml:link rel="alternate" hreflang="es" href="https://casystudio.com/datenschutz/es.html"/>
         <xhtml:link rel="alternate" hreflang="x-default" href="https://casystudio.com/datenschutz/"/>
         <changefreq>yearly</changefreq>
         <priority>0.4</priority>
@@ -300,6 +396,7 @@
         <lastmod>2026-11-24</lastmod>
         <xhtml:link rel="alternate" hreflang="en" href="https://casystudio.com/impressum/"/>
         <xhtml:link rel="alternate" hreflang="de" href="https://casystudio.com/impressum/de.html"/>
+        <xhtml:link rel="alternate" hreflang="es" href="https://casystudio.com/impressum/es.html"/>
         <xhtml:link rel="alternate" hreflang="x-default" href="https://casystudio.com/impressum/"/>
         <changefreq>yearly</changefreq>
         <priority>0.4</priority>
@@ -309,6 +406,17 @@
         <lastmod>2026-11-24</lastmod>
         <xhtml:link rel="alternate" hreflang="en" href="https://casystudio.com/impressum/"/>
         <xhtml:link rel="alternate" hreflang="de" href="https://casystudio.com/impressum/de.html"/>
+        <xhtml:link rel="alternate" hreflang="es" href="https://casystudio.com/impressum/es.html"/>
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://casystudio.com/impressum/"/>
+        <changefreq>yearly</changefreq>
+        <priority>0.4</priority>
+    </url>
+    <url>
+        <loc>https://casystudio.com/impressum/es.html</loc>
+        <lastmod>2026-12-27</lastmod>
+        <xhtml:link rel="alternate" hreflang="en" href="https://casystudio.com/impressum/"/>
+        <xhtml:link rel="alternate" hreflang="de" href="https://casystudio.com/impressum/de.html"/>
+        <xhtml:link rel="alternate" hreflang="es" href="https://casystudio.com/impressum/es.html"/>
         <xhtml:link rel="alternate" hreflang="x-default" href="https://casystudio.com/impressum/"/>
         <changefreq>yearly</changefreq>
         <priority>0.4</priority>

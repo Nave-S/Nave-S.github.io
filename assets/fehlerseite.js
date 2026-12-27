@@ -9,7 +9,7 @@
   function systemWechsel(){ if(choice==='system') apply(); }
   if(mq.addEventListener) mq.addEventListener('change',systemWechsel); else mq.addListener(systemWechsel);
 })();
-/* Zweisprachig ohne Server: Sprache aus dem Browser, per Knopf umschaltbar. */
+/* Dreisprachig ohne Server: Sprache aus dem Browser, per Knopf umschaltbar. */
 const TXT={
   de:{titel:'Diese Seite gibt es nicht.',
       text:'Vielleicht hat sich die Adresse geändert, oder im Link fehlt ein Zeichen. Die Apps und alle rechtlichen Seiten erreichst du hier:',
@@ -20,7 +20,12 @@ const TXT={
       text:'The address may have changed, or a character is missing from the link. You can reach the apps and all legal pages here:',
       w1:'Go to the start page', w2:'Go to the apps', w3:'Legal notice', w4:'Privacy',
       hilfe:'Did a link inside an app bring you here? Write to us and we will set the address up: ',
-      titelTag:'Page not found · Casy Studio'}
+      titelTag:'Page not found · Casy Studio'},
+  es:{titel:'Esta página no existe.',
+      text:'Puede que la dirección haya cambiado o que falte un carácter en el enlace. Aquí encontrarás las apps y todas las páginas legales:',
+      w1:'Ir a la página de inicio', w2:'Ver las apps', w3:'Aviso legal', w4:'Privacidad',
+      hilfe:'¿Has llegado aquí desde un enlace de una app? Escríbenos y habilitaremos la dirección: ',
+      titelTag:'Página no encontrada · Casy Studio'}
 };
 function setze(l){
   var t=TXT[l]||TXT.de;
@@ -32,10 +37,10 @@ function setze(l){
     el.textContent=t[k];
   });
   document.querySelectorAll('.sprache button').forEach(function(b){ b.setAttribute('aria-pressed', String(b.dataset.lang===l)); });
-  document.querySelectorAll('a[data-de]').forEach(function(a){ if(!a.dataset.en) a.dataset.en=a.getAttribute('href'); a.setAttribute('href', l==='de'?a.dataset.de:a.dataset.en); });
+  document.querySelectorAll('a[data-de]').forEach(function(a){ if(!a.dataset.en) a.dataset.en=a.getAttribute('href'); a.setAttribute('href', l==='en'?a.dataset.en:a.dataset[l]); });
 }
 var gespeichert=null; try{ gespeichert=localStorage.getItem('casy_lang'); }catch(e){}
-setze(gespeichert==='en'||gespeichert==='de' ? gespeichert
-      : ((navigator.language||'de').toLowerCase().indexOf('de')===0 ? 'de' : 'en'));
+setze(TXT[gespeichert] ? gespeichert
+      : (function(n){ return n==='de'||n==='es' ? n : 'en'; })((navigator.language||'de').slice(0,2).toLowerCase()));
 /* gespeichert wird nur, wenn jemand selbst umschaltet (Datenschutzerklaerung Abschnitt 6) */
 document.querySelectorAll('.sprache button').forEach(function(b){ b.addEventListener('click',function(){ setze(b.dataset.lang); try{ localStorage.setItem('casy_lang', b.dataset.lang); }catch(e){} }); });
